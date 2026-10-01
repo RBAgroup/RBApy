@@ -97,7 +97,7 @@ def get_gurobi_env_vars():
             key = key[4:]
             if key == 'LICENSEID':
                 val = int(val)
-            params[key] = val
+                params[key] = val
 
     return params
 
