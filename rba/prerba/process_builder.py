@@ -84,8 +84,7 @@ class ProcessBuilder(object):
             if process_info["Processes"][process_id]["Machinery"]:
                 for id_, sto in process_info["Processes"][process_id]["Machinery"].composition().items():
                     machine = process.machinery.machinery_composition
-                    machine.reactants.append(rba.xml.SpeciesReference(id_, sto))
-
+                    machine.reactants.append(rba.xml.SpeciesReference(species=id_, stoichiometry=sto, comment=process_info["Processes"][process_id]["Machinery"].get_comment()[id_]))
                 capacity_param=process_info["Processes"][process_id].get("CAPACITY PARAMETER",float("nan"))
                 if type(capacity_param) != str:
                     process.machinery.capacity.value = "chaperone_efficiency_CM"
@@ -116,7 +115,7 @@ class ProcessBuilder(object):
                     for input_species in process_info["Processes"][process_id]["Inputs"][mm_type]:
                         if input_species not in mm_ids_in_inputs:
                             if type(input_species) == str:
-                                processing.inputs.append(rba.xml.SpeciesReference(input_species, 1.0))
+                                processing.inputs.append(rba.xml.SpeciesReference(species=input_species, stoichiometry=1.0))
                                 mm_ids_in_inputs.append(input_species)
 
                     if process_info["Processes"][process_id].get("PROCESSING TYPE","production")=="production":
