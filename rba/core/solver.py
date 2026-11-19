@@ -271,7 +271,10 @@ class Solver(object):
 
             # next μ to be tested
             mu_test = (mu_min + mu_max) / 2
-
+        
+        if self.mu_opt == mu_max:
+            print('Optimal growth rate reaches the maximum of the dichotomy interval. Please increase --mu-max')
+            
         if (mu_max - mu_min) > self.bissection_tol:
             raise ValueError('Optimal solution could not be found in {} iterations\n  mu_min: {}\n  mu_max: {}'.format(
                 self.max_bissection_iters, mu_min, mu_max))
