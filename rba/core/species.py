@@ -239,7 +239,7 @@ def compute_macromolecule_composition(data, metabolites,parameters):
                 global_input_fraction=numpy.float64(1.0)
             inputs = [i.species for i in deg.inputs]
             input_fractions=[global_input_fraction*i.stoichiometry for i in deg.inputs] # list of stoichiometry arguments of inputs to processes (used as coefficient representing fraction of input species requiring processing)
-            macro_sets[deg.set].apply_degradation_map(maps[deg.processing_map], p_index, inputs)
+            macro_sets[deg.set].apply_degradation_map(maps[deg.processing_map], p_index, inputs, input_fractions=input_fractions)
     # aggregate matrices across sets
     production_metabolites = [s.production for s in (proteins, rnas, dna, other_macromolecules)]
     production_cost = [s.production_cost for s in (proteins, rnas, dna, other_macromolecules)]
