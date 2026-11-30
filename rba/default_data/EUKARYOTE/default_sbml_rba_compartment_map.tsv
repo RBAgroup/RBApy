@@ -2,7 +2,7 @@ SBML_COMPARTMENT	RBA_COMPARTMENT
 c	Cytoplasm
 m	Mitochondrion_matrix
 x	Peroxisome
-i	Mitochondrion_intermembrane_space
+i	Mitochondrion_interspace
 n	Nucleus
 g	Golgi_apparatus
 v	Vacuole
