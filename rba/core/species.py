@@ -120,13 +120,17 @@ class Species(object):
             machineries provided as input.
 
         """
+        protein_ids = {m.id for m in self._data.proteins.macromolecules}
         species = lil_matrix((len(self.ids), len(machinery_set)))
         half_lifes_reactants_machinery=[]
         for col, machinery in enumerate(machinery_set):
             half_lifes_reactants=[]
             for reac in machinery.reactants:
                 species[self._index[reac.species], col] += reac.stoichiometry
-                half_lifes_reactants.append(self.half_lifes[self._index[reac.species]])
+                # Hypothesis: RNA are stabilised by proteins
+                # only the half-life of proteins are used in the decay rate computation
+                if reac.species in protein_ids:
+					half_lifes_reactants.append(self.half_lifes[self._index[reac.species]])
             for prod in machinery.products:
                 species[self._index[prod.species], col] -= prod.stoichiometry
             half_lifes_reactants_machinery.append(half_lifes_reactants)
