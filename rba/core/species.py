@@ -130,7 +130,7 @@ class Species(object):
                 # Hypothesis: RNA are stabilised by proteins
                 # only the half-life of proteins are used in the decay rate computation
                 if reac.species in protein_ids:
-					half_lifes_reactants.append(self.half_lifes[self._index[reac.species]])
+                    half_lifes_reactants.append(self.half_lifes[self._index[reac.species]])
             for prod in machinery.products:
                 species[self._index[prod.species], col] -= prod.stoichiometry
             half_lifes_reactants_machinery.append(half_lifes_reactants)
