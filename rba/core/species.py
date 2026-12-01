@@ -120,13 +120,17 @@ class Species(object):
             machineries provided as input.
 
         """
+        protein_ids = {m.id for m in self._data.proteins.macromolecules}
         species = lil_matrix((len(self.ids), len(machinery_set)))
         half_lifes_reactants_machinery=[]
         for col, machinery in enumerate(machinery_set):
             half_lifes_reactants=[]
             for reac in machinery.reactants:
                 species[self._index[reac.species], col] += reac.stoichiometry
-                half_lifes_reactants.append(self.half_lifes[self._index[reac.species]])
+                # Hypothesis: RNA are stabilised by proteins
+                # only the half-life of proteins are used in the decay rate computation
+                if reac.species in protein_ids:
+                    half_lifes_reactants.append(self.half_lifes[self._index[reac.species]])
             for prod in machinery.products:
                 species[self._index[prod.species], col] -= prod.stoichiometry
             half_lifes_reactants_machinery.append(half_lifes_reactants)
@@ -239,7 +243,7 @@ def compute_macromolecule_composition(data, metabolites,parameters):
                 global_input_fraction=numpy.float64(1.0)
             inputs = [i.species for i in deg.inputs]
             input_fractions=[global_input_fraction*i.stoichiometry for i in deg.inputs] # list of stoichiometry arguments of inputs to processes (used as coefficient representing fraction of input species requiring processing)
-            macro_sets[deg.set].apply_degradation_map(maps[deg.processing_map], p_index, inputs)
+            macro_sets[deg.set].apply_degradation_map(maps[deg.processing_map], p_index, inputs, input_fractions=input_fractions)
     # aggregate matrices across sets
     production_metabolites = [s.production for s in (proteins, rnas, dna, other_macromolecules)]
     production_cost = [s.production_cost for s in (proteins, rnas, dna, other_macromolecules)]

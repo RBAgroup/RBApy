@@ -4,7 +4,7 @@ Inject efficiencies into existing model.
 New efficiencies are read from a tab-separated CSV file.
 Each line of the file must have one of the 4 following formats
 (all spaces are really tabs):
- - default_efficiency <default_efficiency_value>
+ - default_enzyme_efficiency <default_efficiency_value>
  - default_transporter_efficiency <default_transporter_efficiency_value>
  - <enzyme_id> <forward_efficiency_constant> <backward_efficiency_constant>
  - <enzyme_id> <forward/backward> <fn_type> [<param_name> <param_value>]^n
@@ -53,7 +53,7 @@ class EfficiencySetter(object):
     def _update_default_efficiencies(self):
         if self._efficiencies.default:
             self.model.parameters.functions.get_by_id(
-                'default_efficiency'
+                'default_enzyme_efficiency'
             ).value = self._efficiencies.default
         if self._efficiencies.transporter_default:
             self.model.parameters.functions.get_by_id(
@@ -98,7 +98,7 @@ class ParameterUpdater(object):
         return self._efficiency_fn
 
     def _is_default(self, parameter_id):
-        return parameter_id in ['default_efficiency',
+        return parameter_id in ['default_enzyme_efficiency',
                                 'default_transporter_efficiency']
 
     def _update_aggregate(self, agg_id):
@@ -137,7 +137,7 @@ class EfficiencyFile(object):
             id_, value = tokens
         except ValueError:
             return False
-        if id_ == 'default_efficiency':
+        if id_ == 'default_enzyme_efficiency':
             self.default = value
         elif id_ == 'default_transporter_efficiency':
             self.transporter_default = value
