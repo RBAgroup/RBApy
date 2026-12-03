@@ -156,7 +156,8 @@ class RbaModel(object):
                     "Copyright_holder":None,
                     "License":None,
                     "Localised_Macromolecules":False,
-                    "Macromolecule_location_separator":None}
+                    "Macromolecule_location_separator":None,
+                    "Unit_of_time":None}
         if os.path.isfile(file_name):
             with open(file_name, 'r') as input_stream:
                 for line in input_stream:

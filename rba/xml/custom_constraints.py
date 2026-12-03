@@ -52,6 +52,7 @@ class RbaCustomConstraints(object):
         root.addprevious(etree.Comment("Authored by: {}".format(meta_data.get("Author(s)",""))))
         root.addprevious(etree.Comment("Copyright of: {}".format(meta_data.get("Copyright_holder",""))))
         root.addprevious(etree.Comment("License: {}".format(meta_data.get("License",""))))
+        root.addprevious(etree.Comment("Unit of time: {}".format(meta_data.get("Unit_of_time",""))))
         root.addprevious(etree.ProcessingInstruction("rbaml", 'version="{}"'.format(rbaml_version)))
         tree.write(output_stream, xml_declaration=True, encoding="UTF-8", pretty_print=True)
 
