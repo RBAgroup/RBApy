@@ -37,6 +37,7 @@ def read_model_macromolecule_ids(proteins_file):
 def read_replacement_map(map_file, model_protein_ids):
     """
     Return dict {ORIGINAL: REPLACEMENT} restricted to protein ids of the model.
+    When REPLACEMENT holds several ids separated by spaces, the first one is kept.
     Rows with empty REPLACEMENT or REPLACEMENT identical to ORIGINAL are ignored.
     """
     mapping = pandas.read_csv(map_file, sep=';', dtype=str)
@@ -47,6 +48,8 @@ def read_replacement_map(map_file, model_protein_ids):
                               .format(column, map_file, ', '.join(mapping.columns)))
     mapping = mapping[['ORIGINAL', 'REPLACEMENT']].dropna()
     mapping = mapping.apply(lambda column: column.str.strip())
+    # REPLACEMENT may contain several ids separated by spaces: keep the first one
+    mapping['REPLACEMENT'] = mapping['REPLACEMENT'].str.split().str[0].fillna('')
     mapping = mapping[(mapping['REPLACEMENT'] != '')
                       & (mapping['REPLACEMENT'] != mapping['ORIGINAL'])
                       & (mapping['ORIGINAL'].isin(model_protein_ids))]
