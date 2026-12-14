@@ -38,6 +38,7 @@ class Macromolecule(object):
         self.stoichiometry = None
         self.sequence = None
         self.origin = None
+        self.comment = None
 
 
 class Protein(Macromolecule):

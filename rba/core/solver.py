@@ -97,7 +97,7 @@ def get_gurobi_env_vars():
             key = key[4:]
             if key == 'LICENSEID':
                 val = int(val)
-            params[key] = val
+                params[key] = val
 
     return params
 
@@ -271,7 +271,10 @@ class Solver(object):
 
             # next μ to be tested
             mu_test = (mu_min + mu_max) / 2
-
+        
+        if self.mu_opt == mu_max:
+            print('Optimal growth rate reaches the maximum of the dichotomy interval. Please increase --mu-max')
+            
         if (mu_max - mu_min) > self.bissection_tol:
             raise ValueError('Optimal solution could not be found in {} iterations\n  mu_min: {}\n  mu_max: {}'.format(
                 self.max_bissection_iters, mu_min, mu_max))
@@ -549,13 +552,13 @@ class SwiglpkLpSolver(LpSolver):
 
         #Defining GLPK solver parameters
         self.glpk_simplex_params=swiglpk.glp_smcp()
+        swiglpk.glp_init_smcp(self.glpk_simplex_params)
         setattr(self.glpk_simplex_params, "tol_bnd", 1e-9)
         setattr(self.glpk_simplex_params, "tol_dj", 1e-9)
         setattr(self.glpk_simplex_params, "tol_piv", 1e-9)
         #setattr(self.glpk_simplex_params, "presolve", swiglpk.GLP_OFF)
         #setattr(self.glpk_simplex_params, "tm_lim", 2000)
 
-        swiglpk.glp_init_smcp(self.glpk_simplex_params)
         self._model = lp
 
     def solve_lp(self):

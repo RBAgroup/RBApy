@@ -352,7 +352,7 @@ class QuadraticFunction(BaseFunction):
             Function variable.
 
         """
-        super(LinearFunction, self).__init__(variable)
+        super(QuadraticFunction, self).__init__(variable)
         self._x_min = parameters['X_MIN']
         self._x_max = parameters['X_MAX']
         self._coef_quadratic_term = parameters['QUADRATIC_TERM_COEF']

@@ -10,7 +10,7 @@ protein				PROTEINdeg_noMM		Cytoplasm	degradation	default_protein_degradation	1
 protein		Nucleus	Mitochondrion_matrix	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
 protein		Nucleus	Mitochondrion_inner_membrane	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
 protein		Nucleus	Mitochondrion_outer_membrane	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
-protein		Nucleus	Mitochondrion_intermembrane_space	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
+protein		Nucleus	Mitochondrion_interspace	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
 protein		Nucleus	Cytoplasm	Chaperoning_c	chaperone_efficiency_CM	Cytoplasm	production	default_processing	0.1
 protein			Mitochondrion_matrix	Chaperoning_m	chaperone_efficiency_CM	Mitochondrion_matrix	production	default_processing	0.1
 protein			Secreted	Secretion_noMM		Cytoplasm	production	default_processing	1

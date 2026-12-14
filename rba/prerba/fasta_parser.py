@@ -14,7 +14,7 @@ from rba.prerba.macromolecule import Protein, Rna
 
 # class holding fasta entries
 FastaEntry = namedtuple('FastaEntry',
-                        'id name set_name origin location stoichiometry sequence')
+                        'id name comment set_name origin location stoichiometry sequence')
 
 
 class RbaFastaParser(object):
@@ -84,6 +84,7 @@ class RbaFastaParser(object):
         molecule.stoichiometry = fasta_record.stoichiometry
         molecule.sequence = fasta_record.sequence
         molecule.origin = fasta_record.origin
+        molecule.comment = fasta_record.comment
 
     def _has_missing_info(self, molecule):
         return not (molecule.id and molecule.stoichiometry
@@ -93,18 +94,18 @@ class RbaFastaParser(object):
 def parse_entry(record):
     header = record.description
     try:
-        [rba, id_, name, set_, orig, loc, sto] = header.split('|')
+        [rba, id_, name, comment, set_, orig, loc, sto] = header.split('|')
         sto = float(sto)
     except ValueError:
         invalid_header(header)
     if rba != 'rba':
         invalid_header(header)
-    return FastaEntry(id_, name, set_, orig, loc, sto, str(record.seq))
+    return FastaEntry(id_, name, comment, set_, orig, loc, sto, str(record.seq))
 
 
 def invalid_header(line):
     """Raise invalid header exception."""
     print("")
     print('Invalid_header\n\t>{}'.format(line))
-    print('Expected\n\t>rba|id|name|set_name|origin|location|stoichiometry')
+    print('Expected\n\t>rba|id|name|comment|set_name|origin|location|stoichiometry')
     raise UserWarning('Invalid input file')
