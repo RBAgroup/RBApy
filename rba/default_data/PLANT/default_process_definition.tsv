@@ -18,7 +18,7 @@ protein		Nucleus	Thylakoid_membrane	TIC_TOC	translocation_efficiency_CM	Cytoplas
 protein		Nucleus	Mitochondrion_matrix	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
 protein		Nucleus	Mitochondrion_inner_membrane	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
 protein		Nucleus	Mitochondrion_outer_membrane	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
-protein		Nucleus	Mitochondrion_intermembrane_space	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
+protein		Nucleus	Mitochondrion_interspace	TIM_TOM	translocation_efficiency_CM	Cytoplasm	production	default_processing	1
 protein		Nucleus	Cytoplasm	Chaperoning_1_c	chaperone_efficiency_CM	Cytoplasm	production	default_processing	0.3
 protein	average_protein_loc_Cytoplasm			Chaperoning_2_c	chaperone_efficiency_CM	Cytoplasm	production	default_processing	0.3
 protein			Mitochondrion_matrix	Chaperoning_m	chaperone_efficiency_CM	Mitochondrion_matrix	production	default_processing	0.1

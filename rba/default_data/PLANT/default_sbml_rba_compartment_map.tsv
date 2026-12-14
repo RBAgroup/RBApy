@@ -4,7 +4,7 @@ h	Plastid
 m	Mitochondrion_matrix
 l	Thylakoid_lumen
 x	Peroxisome
-i	Mitochondrion_intermembrane_space
+i	Mitochondrion_interspace
 n	Nucleus
 g	Golgi_apparatus
 v	Vacuole

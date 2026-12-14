@@ -27,12 +27,12 @@ def set_bounds_parsimonious_fba(fba_model, flux_data, config):
             if "{}__FW".format(fluxes) in variable_names:
                 parsimonious_fba_rxn_for_lb=str("{}__FW".format(fluxes))
             else:
-                parsimonious_fba_rxn_for_ub=fluxes
+                parsimonious_fba_rxn_for_lb=fluxes
         elif float(flux_data[lb_column][fluxes]) < 0:
             if "{}__BW".format(fluxes) in variable_names:
                 parsimonious_fba_rxn_for_lb=str("{}__BW".format(fluxes))
             else:
-                parsimonious_fba_rxn_for_ub=fluxes
+                parsimonious_fba_rxn_for_lb=fluxes
 
         names_lb = ['{}_LB'.format(parsimonious_fba_rxn_for_lb),]
         senses_lb = ['GE',]
@@ -93,6 +93,13 @@ if __name__ == '__main__':
     biomass_reaction = config.get('Model', 'biomass_reaction')
     fba_model = create_fba_problem(fba_model_file, biomass_reaction)
     fba_model = set_bounds(fba_model, flux_data, config)
+    unit_of_time = config.get('Model', 'time_unit') # day or hour
+    if unit_of_time == "day":
+        norm_time = 24 * 3600
+    elif unit_of_time == "hour": 
+        norm_time = 3600
+    else:
+        raise ValueError("unit_of_time must be 'day' or 'hour' in kapp.cfg")    
     
     print("Solve FBA problem")
     fba_model.solve()
@@ -150,7 +157,7 @@ if __name__ == '__main__':
 
     for enz_id in enz_ids:
         enz = enzymes[enz_id]
-        enz_kapp_df.loc[enz_id,'kapp']  = enz.kapp / (24*3600)
+        enz_kapp_df.loc[enz_id,'kapp']  = enz.kapp / norm_time
 
     fluxes_file = config.get('Output', 'fluxes')
     fluxes_file_type = config.get('Output', 'file_type')
@@ -171,7 +178,7 @@ if __name__ == '__main__':
     output_file_type = config.get('Output', 'file_type')
     
     print("Writing results....")
-    nz_values = enz_kapp_df
+    nz_values = enz_kapp_df.rename(columns={'kapp': 'kapp (1/s)'})
     if output_file_type == 'excel':
         nz_values.to_excel(output_file)
     elif output_file_type == 'csv':

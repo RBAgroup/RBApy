@@ -24,7 +24,11 @@ class UserMachinery(object):
     def composition(self):
         return {m.id: m.stoichiometry
                 for m in itertools.chain(self.proteins, self.rnas)}
-    
+
+    def get_comment(self):
+        return {m.id: m.comment
+                for m in itertools.chain(self.proteins, self.rnas)}
+
     def has_nonempty_composition(self):
         if len(self.protein_ids())+len(self.rna_ids())>0:
             return(True)

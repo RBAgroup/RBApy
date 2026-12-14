@@ -33,9 +33,9 @@ def main():
     parser.add_argument('--output-dir', type=str, default=None,
                         help='Directory to save the results; defaut: the directory for the model.')
     parser.add_argument('--verbose', action='store_true',
-                        help='Directory to save the results; defaut: the directory for the model.')
+                        help='Display iterations and optimal status of the optimization solver')
     parser.add_argument('--solve-grid', action='store_true',
-                        help='Directory to save the results; defaut: the directory for the model.')
+                        help='Perform a grid search of optimal growth rate instead of a bissection algorithm')
 
     args = parser.parse_args()
 

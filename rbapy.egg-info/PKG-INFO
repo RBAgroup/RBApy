@@ -1,6 +1,6 @@
-Metadata-Version: 2.4
+Metadata-Version: 2.1
 Name: rbapy
-Version: 3.0.3
+Version: 3.1
 Summary: Package for automated generation, simulation and calibration of Resource Balance Analysis (RBA) models
 Home-page: https://rbagroup.github.io/RBApy/
 Author: RBApy was conceived and implemented originally by INRAE (Oliver Bodeit, Stephan Fischer, Ana Bulovic, Anne Goelzer), and updated regularly by several contributors (Marc Dinh, Jonathan Karr, Michael Jahn)
@@ -60,17 +60,6 @@ Provides-Extra: test
 Requires-Dist: pytest; extra == "test"
 Requires-Dist: pytest-cov; extra == "test"
 Requires-Dist: coverage; extra == "test"
-Dynamic: author
-Dynamic: author-email
-Dynamic: classifier
-Dynamic: description
-Dynamic: home-page
-Dynamic: keywords
-Dynamic: license
-Dynamic: license-file
-Dynamic: provides-extra
-Dynamic: requires-dist
-Dynamic: summary
 
 
 RBApy
