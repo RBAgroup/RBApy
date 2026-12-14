@@ -389,30 +389,31 @@ The ribosome is usually composed of 3rRNAs (5S, 15S,  23S), around 50 ribosomal 
 and the initiation, elongation and release factors.
 	The <b><font color="#77B5FE">ribosome.fasta</font></b> lists all the machinery composition in a pseudo-fasta format:
 </p>
-<pre><code>>rba|rrnO-16S|rrnO-16S|rna|Cytoplasm|Cytoplasm|1
+<pre><code>>rba|rrnO-16S|rrnO-16S|rrn1|rna|Cytoplasm|Cytoplasm|1
 TTTATCGGAGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCA
 AGTCGAGCGGACAGATGGGAGCTTGCTCCCTGATGTTAGCGGCGGACGGGTGAGTAACAC
 GTGGGTAACCTGCCTGTAAGACTGGGATAACTCCGGGAAACCGGGGCTAATACCGGATGG
 TTGTTTGAA …
->rba|rrnO-23S|rrnO-23S|rna|Cytoplasm|Cytoplasm||1
+>rba|rrnO-23S|rrnO-23S|rrn2|rna|Cytoplasm|Cytoplasm||1
 GGTTAAGTTAGAAAGGGCGCACGGTGGATGCCTTGGCACTAGGAGCCGATGAAGGACGGG
 ACGAACACCGATATGCTTCGGGGAGCTGTAAGCAAGCTTTGATCCGGAGATTTCCGAATG
 GGGAAACC …
->rba|rrnO-5S|rrnO-5S|rna|Cytoplasm|Cytoplasm|1
+>rba|rrnO-5S|rrnO-5S|rrn3|rna|Cytoplasm|Cytoplasm|1
 TTTGGTGGCGATAGCGAAGAGGTCACACCCGTTCCCATACCGAACACGGAAGTTAAGCTC
 TTCAGCGCCGATGGTAGTCGGGGGTTTCCCCCTGTGAGAGTAGGACGCCGCC
->rba|P0AG67|RS1_ECOLI 30S ribosomal protein S1 OS=Escherichia coli (strain K12) GN=rpsA PE=1 SV=1|protein|Cytoplasm|Cytoplasm|1
+>rba|P0AG67|RS1_ECOLI 30S ribosomal protein S1 OS=Escherichia coli (strain K12) GN=rpsA PE=1 SV=1|rpsA|protein|Cytoplasm|Cytoplasm|1
 MTESFAQLFEESLKEIETRPGSIVRGVVVAIDKDVVLVDAGLKSESAIPAEQFKNAQGEL
 EIQVGDEVDVALDA…
 …</code></pre>
 The format of entry is as follows:
-<pre><code>>rba | Molecule ID | Molecule Name | Molecule Type |  Molecule Origin | Molecule Location | Molecule Stoichiometry
+<pre><code>>rba | Molecule ID | Molecule Name | Subunit | Molecule Type | Molecule Origin | Molecule Location | Molecule Stoichiometry
 --- Sequence ----
 </code></pre>
 <ul>
 <li>rba: means that this entry corresponds to RBA machinery</li>
 <li>Molecule ID: The identifier of the molecules. For proteins, the ID must corresponds either to the Uniprot Protein, either to one of the gene names.</li>
 <li>Molecule Name: the name of the molecule.  </li>
+<li>Subunit: the subunit to which the molecule belongs.  </li>
 <li>Molecule Type: the Type of the molecule. Type can take two values: protein, rna. See below. The molecule type enables to insert automatically the new molecule
 in proteins.xml and rnas.xml, and also
 in processes.xml, within the list of production of processes that target molecules of same Type </li>
@@ -432,6 +433,9 @@ If the protein is not present in the uniprot file, the protein is still inserted
 
 <p>
 An advice: For the ID of proteins, we recommend to use either the Uniprot protein ID (e.g. P21464), either the absolute identifier of the gene name (e.g. BSU16490), but not the gene name in 4 letters (e.g. rpsB). Indeed, the field gene name in Uniprot contains the current gene name of the protein, but also all synonyms. Sometimes, some genes may have been renamed, which can result in multiple entries for the 4-letters gene name.
+</p>
+<p>
+The field "Subunit" is important. Several proteins can correspond to the same subunit (in the case of paralogues). The protein abundances of the same subunit are summed during calibration (see <a href="#sec3.3">3.3</a>) .  
 </p>
 
 To update the RBA model, re-run the model generation using the command line or 
